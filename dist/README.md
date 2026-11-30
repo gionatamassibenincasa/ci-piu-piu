@@ -18,7 +18,8 @@ import:   https://raw.githubusercontent.com/liascript-templates/plantUML/master/
 Benvenuto nel corso! Questo non è un semplice libro di testo: è un **laboratorio interattivo**.  
 Se non vedi le animazioni o i blocchi di codice eseguibili, assicurati di visualizzare questa pagina su LiaScript:
 
-🔗 [Apri il corso su LiaScript](https://liascript.github.io/course/?https://raw.githubusercontent.com/gionatamassibenincasa/ci-piu-piu/refs/heads/main/README.md)
+🔗 [Apri il corso su LiaScript](https://liascript.github.io/course/?https://raw.githubusercontent.com/gionatamassibenincasa/ci-piu-piu/refs/heads/main/dist/README.md)
+🔗 [Apri l'indice delle attività](https://liascript.github.io/course/?https://raw.githubusercontent.com/gionatamassibenincasa/ci-piu-piu/refs/heads/main/dist/lessons/index.md)
 
 ---
 

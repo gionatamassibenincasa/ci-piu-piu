@@ -2,7 +2,7 @@
 
 Open Educational Resource sul linguaggio **C++** per studenti di **3ª ITE SIA**.
 
-Fruizione: **LiaScript** · visualizzazione memoria: [@PythonTutor](docs/pythontutor_template.md) (lingua `it`; nota traduzione Chrome: [`docs/liascript_chrome_translate.md`](docs/liascript_chrome_translate.md)). Consegne: **GitHub** + **Classroom50**.  
+Fruizione: **LiaScript**: [corso](https://liascript.github.io/course/?https://raw.githubusercontent.com/gionatamassibenincasa/ci-piu-piu/refs/heads/main/dist/README.md), [indice](https://liascript.github.io/course/?https://raw.githubusercontent.com/gionatamassibenincasa/ci-piu-piu/refs/heads/main/dist/lessons/index.md#1)  · visualizzazione memoria: [@PythonTutor](docs/pythontutor_template.md) (lingua `it`; nota traduzione Chrome: [`docs/liascript_chrome_translate.md`](docs/liascript_chrome_translate.md)). Consegne: **GitHub** + **Classroom50**.  
 Tooling: CLI unica **`cipiupiu`**. Piano lavoro: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## CLI
