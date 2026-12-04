@@ -40,6 +40,8 @@ Vedi [`quiz_design.md`](quiz_design.md). Sintesi:
 - Predict ≠ Investigate: prima del Run vs dopo il Run.
 - Modify quiz ≠ Make: effetto di un cambiamento vs creare da zero.
 
+Anatomia di un’attività (pezzi, grana, anti-pattern): [`primm.md` § Anatomia](primm.md).
+
 ## Come revisionare un capitolo in `chapters/`
 
 1. `python -m tools.cipiupiu validate chapters/NN_….md`

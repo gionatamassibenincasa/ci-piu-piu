@@ -175,6 +175,7 @@ Quando **generi** o **revidi** un file in `chapters/`:
 1. Rispetta la struttura del golden sample (metafora → obiettivo → pre-lab → PRIMM completo → riepilogo).
 2. Usa `predict_quiz` / `investigate_quiz` / `modify_quiz` con `items[]` e macro `[[ *_block() ]]`.
 3. Domande concettuali (*perché*, tracing, misconception), non solo “cosa stampa?”.
+3b. Rispetta l’anatomia dell’attività in `docs/primm.md` (starter, grana Modify, Make su scenario diverso).
 4. Target ~5+5+5 MC in OER (o 3+3+3 se il chunk è più corto); Paper Pack resta un subset.
 5. Esegui `python -m tools.cipiupiu validate` sul file toccato.
 6. Non applicare il 5+5+5 PRIMM a `methodology: guide|lab|convention` (cap. 0–1 e simili).
