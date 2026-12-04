@@ -1,0 +1,193 @@
+# Formalizzazione Capitolo 1 - Programming: Principles and Practice Using C++ (3a Edizione)
+capitolo:
+  numero: 1
+  titolo: "Hello, World!"
+  libro: "Programming: Principles and Practice Using C++ (3rd Edition)"
+  autore: "Bjarne Stroustrup"
+
+riassunto_concetti:
+  - tema: "Filosofia del libro e ruolo del C++"
+    descrizione: >
+      L'obiettivo principale non è imparare la sola sintassi del C++, ma i principi fondamentali
+      della programmazione (ideali, tecniche di astrazione, organizzazione del codice). Il C++ è uno
+      strumento per esprimere concetti e idee in modo preciso. La programmazione si impara scrivendo,
+      compilando ed eseguendo codice reale.
+  - tema: "Anatomia del programma minimo (Hello, World!)"
+    descrizione: >
+      Ogni programma C++ inizia l'esecuzione dalla funzione main(). L'accesso alle funzionalità della
+      libreria standard in C++23 avviene tramite 'import std;'. L'output a schermo usa lo stream
+      std::cout combinato con l'operatore di inserimento '<<'.
+    part_funzione:
+      - "Tipo di ritorno (es. int)"
+      - "Nome della funzione (es. main)"
+      - "Elenco dei parametri tra parentesi tonde (es. ())"
+      - "Corpo della funzione racchiuso tra parentesi graffe { ... }"
+  - tema: "Pipeline di compilazione e linking"
+    descrizione: >
+      Il codice sorgente (.cpp) scritto dall'umano viene tradotto dal compilatore in codice oggetto
+      (.o / .obj), composto da istruzioni macchina e simboli non ancora risolti. Il linker unisce
+      uno o più file oggetto con le librerie necessarie (es. libreria standard e runtime) risolvendo
+      i riferimenti esterni per generare il file eseguibile finale.
+  - tema: "Moduli (import) vs Header file (#include)"
+    descrizione: >
+      L'inclusione testuale (#include) fa espandere ripetutamente i file header dal preprocessore per ogni
+      translation unit, causando ridondanze, lentezza e dipendenze dall'ordine o da macro. I moduli
+      (import std;) vengono compilati una sola volta in formato binario, isolano le definizioni interne
+      e rendono irrilevante l'ordine di importazione.
+  - tema: "Classificazione degli errori"
+    descrizione: >
+      Gli errori si distinguono in base al momento in cui vengono rilevati:
+      compile-time errors (violazioni sintattiche o di tipo rilevate dal compilatore),
+      link-time errors (simboli mancanti o definizioni duplicate rilevate dal linker),
+      run-time / logic errors (errori che emergono durante l'esecuzione o risultati errati).
+  - tema: "Portabilità e commenti"
+    descrizione: >
+      Il codice sorgente C++ standard è portabile tra piattaforme diverse (se ricompilato), mentre
+      il codice oggetto e gli eseguibili non lo sono a causa delle differenze tra architetture hardware,
+      ABI e sistemi operativi. I commenti (//) sono ignorati dal compilatore e servono a comunicare
+      l'intento progettuale ai lettori umani.
+
+glossario:
+  - termine: "C++ standard library"
+    definizione: "Insieme di funzionalità e tipi standardizzati disponibili in ogni implementazione conforme di C++, accessibili tramite 'import std;'."
+  - termine: "command line"
+    definizione: "Interfaccia testuale tramite cui l'utente invia comandi al sistema operativo (es. per invocare compilatore ed eseguibile)."
+  - termine: "comment"
+    definizione: "Testo introdotto da '//' (o racchiuso tra '/* ... */') ignorato dal compilatore, scritto per documentare l'intento del codice per gli esseri umani."
+  - termine: "compiler"
+    definizione: "Programma che analizza il codice sorgente, verifica sintassi e tipi e lo traduce in codice oggetto."
+  - termine: "compile-time error"
+    definizione: "Errore rilevato dal compilatore durante la traduzione del codice sorgente in codice oggetto (es. punto e virgola mancante, identificatore non dichiarato)."
+  - termine: "executable"
+    definizione: "File binario pronto per essere caricato ed eseguito dal sistema operativo, prodotto dal linker."
+  - termine: "function"
+    definizione: "Unità di codice con nome che esegue un compito specifico, caratterizzata da tipo di ritorno, nome, lista parametri e corpo."
+  - termine: "header file"
+    definizione: "File testuale (.h / senza estensione per la stdlib) contenente dichiarazioni, incluso tramite la direttiva del preprocessore '#include'."
+  - termine: "IDE (Integrated Development Environment)"
+    definizione: "Ambiente di sviluppo integrato che unisce editor di testo, compilatore, linker e debugger in un'unica interfaccia."
+  - termine: "import"
+    definizione: "Istruzione C++20/23 che rende disponibili le dichiarazioni esportate da un modulo precompilato (es. 'import std;')."
+  - termine: "library"
+    definizione: "Raccolta di codice precompilato (funzioni, tipi, algoritmi) riutilizzabile da diversi programmi."
+  - termine: "linker"
+    definizione: "Programma che combina più file di codice oggetto e librerie, risolvendo i riferimenti tra simboli per creare l'eseguibile."
+  - termine: "link-time error"
+    definizione: "Errore rilevato dal linker quando non riesce a risolvere un riferimento (es. funzione main() assente o definizione duplicata)."
+  - termine: "main()"
+    definizione: "Funzione obbligatoria da cui inizia l'esecuzione di ogni programma C++."
+  - termine: "module"
+    definizione: "Unità di codice C++ incapsulata che esporta un'interfaccia ben definita e viene compilata una sola volta."
+  - termine: "object code"
+    definizione: "Codice macchina generato dal compilatore a partire da un singolo file sorgente, non ancora collegato alle librerie esterne."
+  - termine: "output"
+    definizione: "Dati prodotti ed emessi da un programma verso l'esterno (schermo, file, rete, ecc.)."
+  - termine: "program"
+    definizione: "Insieme strutturato di istruzioni e dati espresso in un linguaggio di programmazione per eseguire un compito su un computer."
+  - termine: "source code"
+    definizione: "Testo scritto dal programmatore in un linguaggio ad alto livello (es. C++) prima della compilazione."
+  - termine: "statement"
+    definizione: "Singola istruzione eseguibile o dichiarazione in C++, generalmente terminata da un punto e virgola ';'."
+
+domande_verifica_svolte:
+  fase_1_concetti:
+    - id: "Q1"
+      domanda: "Qual è la differenza tra importare un modulo (import std;) e includere un header file (#include), e perché Stroustrup sceglie import std; nella 3ª edizione?"
+      concetti_chiave:
+        - "Evita la ri-espansione testuale ripetuta del preprocessore"
+        - "Compilazione singola più veloce"
+        - "Ordine di importazione irrilevante"
+        - "Isolamento da macro e dettagli implementativi interni"
+    - id: "Q2"
+      domanda: "Quali sono le 4 parti che costituiscono la definizione di una funzione secondo il Capitolo 1, e qual è il significato pratico di '<<' e 'return 0;'?"
+      concetti_chiave:
+        - "Return type, function name, parameter list, function body"
+        - "'<<' invia il valore a destra nello stream a sinistra (std::cout)"
+        - "'return 0;' segnala al chiamante/OS la terminazione corretta del programma"
+    - id: "Q3"
+      domanda: "Qual è la differenza esatta tra il ruolo del compiler e quello del linker, e perché un link-time error si manifesta in un momento diverso rispetto a un compile-time error?"
+      concetti_chiave:
+        - "Compiler traduce sorgente -> codice oggetto (verifica sintassi e tipi)"
+        - "Linker unisce file oggetto e librerie -> eseguibile (risolve simboli esterni)"
+        - "I link-time error emergono dopo la compilazione dei singoli moduli"
+    - id: "Q4"
+      domanda: "Per chi vengono scritti i commenti e cosa succede loro durante la compilazione?"
+      concetti_chiave:
+        - "Scritti per lettori umani per esprimere intento ad alto livello"
+        - "Completamente ignorati dal compilatore"
+
+  fase_2_drill_errori:
+    - id: "Drill_A"
+      codice: "cout << "Hello, World!\n";"
+      fase_errore: "compile-time"
+      causa: "Manca la qualificazione del namespace 'std::' (std::cout)."
+    - id: "Drill_B"
+      codice: "std::cout << 'Hello, World!\n';"
+      fase_errore: "compile-time"
+      causa: "Uso di apici singoli (character literal) invece dei doppi apici (string literal)."
+    - id: "Drill_C"
+      codice: "int Main() { ... }"
+      fase_errore: "link-time"
+      causa: "C++ è case-sensitive: Main() compila, ma il linker non trova l'entry point 'main()' atteso dal runtime."
+    - id: "Drill_D"
+      codice: "std::cout << "Hello, World!\n" return 0;"
+      fase_errore: "compile-time"
+      causa: "Manca il punto e virgola ';' a terminazione dell'istruzione."
+    - id: "Drill_E"
+      scenario: "Copia dell'eseguibile compilato su Linux (a.out) ed esecuzione su Windows."
+      fase_errore: "execution / OS loader (non portabilità del binario)"
+      causa: "Codice oggetto ed eseguibili non sono portabili tra piattaforme (formati ELF vs PE e ABI diverse); è portabile solo il codice sorgente ricompilato."
+
+  fase_3_esercizio_concettuale:
+    - id: "Ex_1"
+      domanda: "Perché un compilatore che tenta di indovinare le intenzioni del programmatore sarebbe più pericoloso di uno pignolo che rifiuta il codice?"
+      esempio: "if (a = b) vs if (a == b): correggere silenziosamente impedirebbe assegnamenti volontari o introdurrebbe bug logici silenziosi."
+
+# Domande ispirate alla letteratura su Program Comprehension & Question-Driven Learning in CS1
+# Riferimento: DOI 10.1145/3649812 (ACM ITiCSE 2024 - analisi sulla comprensione del codice e domande mirate nei corsi introduttivi)
+domande_comprensione_avanzata:
+  riferimento_bibliografico: "https://dl.acm.org/doi/10.1145/3649812"
+  note_metodologiche: >
+    Domande progettate secondo i modelli di comprensione dei programmi (livelli di astrazione:
+    atomi/sintassi, blocchi/flusso di esecuzione, relazioni/moduli, scopo/intento nel mondo reale)
+    e analisi delle misconcezioni frequenti nei principianti.
+  domande:
+    - id: "ACM_1_Flusso_Esecuzione"
+      livello_comprensione: "Execution & Control Flow (Tracciamento)"
+      domanda: >
+        Se in main() spostassimo 'return 0;' subito prima di 'std::cout << "Hello, World!\n";',
+        il programma compilerebbe comunque? Cosa verrebbe visualizzato a schermo e perché?
+      risposta_attesa: >
+        Sì, compilerebbe senza errori perché sintassi e tipi sono validi. A schermo non verrebbe
+        stampato nulla: 'return 0;' termina immediatamente l'esecuzione di main(), rendendo
+        l'istruzione successiva irraggiungibile (dead code).
+    - id: "ACM_2_Astrazione_Moduli"
+      livello_comprensione: "Relational / Architecture (Dipendenze)"
+      domanda: >
+        Immagina di rimuovere la riga 'import std;' ma di lasciare 'int main() { return 0; }'.
+        Il programma compila ed esegue correttamente? Che cosa dimostra questo esperimento
+        sul confine tra il nucleo del linguaggio C++ (core language) e la libreria standard?
+      risposta_attesa: >
+        Compila ed esegue senza errori. Dimostra che i tipi fondamentali (int), la definizione
+        di funzioni (main) e l'istruzione 'return' appartengono al nucleo del linguaggio C++,
+        mentre l'I/O (std::cout) fa parte della libreria standard.
+    - id: "ACM_3_Misconcezione_Sorgente_Binario"
+      livello_comprensione: "System Mental Model (Trasformazione)"
+      domanda: >
+        Un collega sostiene che eliminare i commenti dal file .cpp renda il programma eseguibile
+        più veloce e più leggero su disco. Ha ragione? Motiva la risposta facendo riferimento
+        alle fasi della pipeline di traduzione.
+      risposta_attesa: >
+        Ha torto. I commenti vengono scartati nelle prime fasi dell'analisi lessicale del
+        compilatore: non generano codice macchina né occupano spazio nel file oggetto o
+        nell'eseguibile finale.
+    - id: "ACM_4_Scopo_Interfaccia_OS"
+      livello_comprensione: "Macro / Purpose (Interazione con l'ambiente)"
+      domanda: >
+        Nel programma minimo, 'std::cout' invia caratteri allo standard output e 'return 0;'
+        restituisce un intero al sistema operativo. In che modo questi due meccanismi diversi
+        permettono a un programma C++ di collaborare con altri programmi da riga di comando?
+      risposta_attesa: >
+        'std::cout' produce un flusso di testo redirigibile su file o in pipe verso un altro
+        programma, mentre il codice di uscita di 'main()' permette alla shell o agli script di
+        verificare programmaticamente se il comando ha avuto successo (0) o ha fallito (!= 0).

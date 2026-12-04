@@ -1,0 +1,193 @@
+# Formalizzazione Capitolo 4 - Programming: Principles and Practice Using C++ (3a Edizione)
+capitolo:
+  numero: 4
+  titolo: "Errors!"
+  libro: "Programming: Principles and Practice Using C++ (3rd Edition)"
+  autore: "Bjarne Stroustrup"
+
+riassunto_concetti:
+  - tema: "Tassonomia degli errori"
+    descrizione: >
+      Gli errori si classificano in base alla fase in cui emergono:
+      1) Compile-time errors (syntax errors e type errors rilevati dal compilatore);
+      2) Link-time errors (simboli mancanti o definizioni multiple rilevati dal linker);
+      3) Run-time errors (rilevati dall'hardware, dalla libreria standard o dal codice dell'utente);
+      4) Logic errors (il programma esegue senza crash ma produce risultati errati).
+  - tema: "Responsabilità degli argomenti: Caller vs Callee"
+    descrizione: >
+      Di norma è la funzione chiamata (callee) a dover verificare la validità dei propri argomenti:
+      ciò evita duplicazioni in ogni punto di chiamata, mantiene i controlli sincronizzati con le
+      modifiche interne e protegge gli invarianti. Si delega al chiamante solo quando la callee
+      non è modificabile, non sa come reagire nel contesto specifico o per ragioni critiche di prestazioni.
+  - tema: "Eccezioni (throw, try, catch)"
+    descrizione: >
+      Le eccezioni separano il rilevamento di un errore (nella callee tramite 'throw') dalla sua
+      gestione (in un caller diretto o indiretto tramite 'try { ... } catch (...) { ... }').
+      A differenza dei codici di ritorno speciali (es. -1), un'eccezione non può essere ignorata
+      silenziosamente e non richiede valori sentinella riservati nel dominio di ritorno.
+  - tema: "Precondizioni, Postcondizioni ed expect()"
+    descrizione: >
+      Una precondizione è un requisito che il chiamante deve soddisfare affinché la funzione operi
+      correttamente; una postcondizione è una garanzia sul risultato restituito. L'helper expect()
+      esprime e verifica tali contratti a run-time, favorendo chiarezza progettuale e individuazione
+      precoce dei bug. Si omette il controllo a run-time solo se troppo costoso o troppo complesso.
+  - tema: "Estimation, Debugging e Testing"
+    descrizione: >
+      L'estimation consiste nel calcolare a mano l'ordine di grandezza atteso prima di fidarsi
+      dell'output. Il debugging è l'attività sistematica di localizzazione e rimozione di un bug noto.
+      Il testing è l'esecuzione sistematica del programma su un insieme ampio di test case per
+      scoprire la presenza di errori e prevenire regressioni.
+
+glossario:
+  - termine: "argument checking"
+    definizione: "Verifica della validità degli argomenti passati a una funzione rispetto alle sue precondizioni."
+  - termine: "assertion"
+    definizione: "Affermazione booleana nel codice (es. tramite expect()) che deve essere vera in un dato punto dell'esecuzione."
+  - termine: "bug"
+    definizione: "Errore o difetto presente in un programma."
+  - termine: "callee"
+    definizione: "La funzione che viene invocata da un chiamante."
+  - termine: "caller"
+    definizione: "La funzione che invoca un'altra funzione."
+  - termine: "catch"
+    definizione: "Clausola associata a un blocco try che intercetta e gestisce un determinato tipo di eccezione."
+  - termine: "compile-time error"
+    definizione: "Errore rilevato dal compilatore prima della generazione del codice oggetto (include syntax e type errors)."
+  - termine: "debugging"
+    definizione: "Processo di individuazione, isolamento e rimozione degli errori in un programma."
+  - termine: "error()"
+    definizione: "Funzione di supporto di PPP che segnala un errore a run-time lanciando un'eccezione std::runtime_error."
+  - termine: "estimation"
+    definizione: "Stima approssimativa manuale del risultato atteso per verificare la plausibilità dell'output."
+  - termine: "exception"
+    definizione: "Oggetto lanciato tramite 'throw' per segnalare una condizione anomala che la funzione corrente non può gestire."
+  - termine: "expect()"
+    definizione: "Funzione di supporto di PPP per verificare precondizioni e postcondizioni lanciando un'eccezione in caso di violazione."
+  - termine: "invariant"
+    definizione: "Proprietà o condizione che deve rimanere sempre vera prima e dopo ogni operazione valida su un oggetto o struttura."
+  - termine: "link-time error"
+    definizione: "Errore rilevato dal linker quando i file oggetto e le librerie non possono essere combinati correttamente."
+  - termine: "logic error"
+    definizione: "Difetto nella logica del programma che produce risultati errati pur compilando ed eseguendo senza crash."
+  - termine: "postcondition"
+    definizione: "Condizione che una funzione garantisce essere vera al momento del ritorno se le precondizioni erano soddisfatte."
+  - termine: "precondition"
+    definizione: "Condizione che deve essere vera prima dell'esecuzione di una funzione affinché essa possa funzionare correttamente."
+  - termine: "range error"
+    definizione: "Errore a run-time causato dal tentativo di accedere a un indice fuori dall'intervallo valido [0 : size())."
+  - termine: "run-time error"
+    definizione: "Errore rilevato durante l'esecuzione del programma (dall'hardware, dalla libreria o dal codice applicativo)."
+  - termine: "syntax error"
+    definizione: "Violazione delle regole grammaticali del linguaggio C++ rilevata dal compilatore."
+  - termine: "testing"
+    definizione: "Esecuzione sistematica di un programma con insiemi strutturati di input (test case) per rilevare difetti."
+  - termine: "throw"
+    definizione: "Istruzione che interrompe il normale flusso di esecuzione lanciando un'eccezione verso il chiamante."
+  - termine: "try"
+    definizione: "Blocco di codice controllato per l'eventuale lancio di eccezioni gestite dai successivi blocchi catch."
+  - termine: "type error"
+    definizione: "Uso di un valore o operazione incompatibile con il tipo dichiarato, rilevato dal compilatore."
+
+domande_verifica_svolte:
+  fase_1_concetti:
+    - id: "Q1"
+      domanda: "Perché conviene controllare gli argomenti nella callee anziché nel caller, e quali sono le eccezioni a questa regola?"
+      concetti_chiave:
+        - "Evita duplicazione dei test in ogni chiamata e protegge da modifiche interne (es. frame_width)"
+        - "Eccezioni: libreria non modificabile, callee ignara del contesto di recupero, messaggi contestuali, prestazioni critiche"
+    - id: "Q2"
+      domanda: "Perché restituire un codice di errore (es. -1) è spesso pericoloso e quale problema risolvono le eccezioni?"
+      concetti_chiave:
+        - "I codici di errore possono essere ignorati dal chiamante o mancare di valori sentinella disponibili"
+        - "Le eccezioni separano chi rileva l'errore (throw) da chi lo gestisce (try/catch) impedendo che venga ignorato"
+    - id: "Q3"
+      domanda: "Definisci precondition e postcondition e spiega quando ha senso omettere il controllo a run-time."
+      concetti_chiave:
+        - "Precondition: requisito sugli input/stato prima dell'esecuzione; Postcondition: garanzia sull'output"
+        - "Si omette il check quando è computazionalmente troppo oneroso o troppo complesso da verificare"
+    - id: "Q4"
+      domanda: "Differenza tra testing e debugging e ruolo dell'estimation."
+      concetti_chiave:
+        - "Testing: ricerca sistematica di errori tramite test case; Debugging: isolamento e correzione dei bug"
+        - "Estimation: stima manuale dell'ordine di grandezza per smascherare subito risultati assurdi"
+
+  fase_2_drill:
+    - id: "Drill_A"
+      codice: "Int s2 = area(7, 2);"
+      risultato: "Compile-time error: 'Int' non esiste (C++ è case-sensitive)."
+    - id: "Drill_B"
+      codice: "std::vector<int> v(5); v[5] = 7;"
+      risultato: "Run-time error (out_of_range): indici validi in [0:5), v[5] è fuori limite."
+    - id: "Drill_C"
+      codice: "std::string s = "ape"; bool c = "fool" < s;"
+      risultato: "Logic error: confronto lessicografico 'f' < 'a' è false, quindi 'Success!' non viene stampato."
+    - id: "Drill_D"
+      codice: "int x = 2000; char c = x; if (c == 2000)"
+      risultato: "Logic / narrowing error: 2000 troncato nel range di char [-128, 127], confronto sempre false."
+
+  fase_3_esercizio:
+    - id: "Ex2_ctok"
+      bug_identificati:
+        - "Riga 3: tipo 'int k' tronca i decimali (deve essere 'double k') e costante 273.25 invece di 273.15"
+        - "Riga 4: 'return int' senza punto e virgola invece di 'return k;'"
+        - "Riga 9: 'std::cin >> d;' usa una variabile non dichiarata 'd' invece di 'c'"
+        - "Riga 10: 'ctok("c")' passa una stringa letterale invece della variabile 'c'"
+        - "Riga 11: '/n' invece del carattere di newline '\n'"
+        - "Dominio fisico: manca il controllo della precondizione c >= -273.15 (zero assoluto)"
+
+domande_comprensione_avanzata:
+  riferimento_bibliografico: "https://dl.acm.org/doi/10.1145/3649812"
+  note_metodologiche: >
+    Domande focalizzate sulla propagazione delle eccezioni lungo lo stack delle chiamate,
+    sull'overflow intero silenzioso nei contratti e sulla distinzione tra errori recuperabili
+    e difetti di programmazione.
+  domande:
+    - id: "ACM_Cap4_1_Stack_Unwinding"
+      livello_comprensione: "Control Flow & Exception Propagation"
+      domanda: >
+        Supponi che main() chiami f(), f() chiami g(), e g() esegua 'throw std::runtime_error{"fail"};'.
+        Se f() non contiene alcun blocco try/catch mentre main() ha un 'catch (std::runtime_error& e)',
+        quali istruzioni di f() dopo la chiamata a g() vengono eseguite? Che cosa accade se nemmeno
+        main() cattura l'eccezione?
+      risposta_attesa: >
+        Nessuna istruzione di f() successiva alla chiamata a g() viene eseguita: il controllo risale
+        immediatamente lo stack delle chiamate (stack unwinding) fino al primo catch compatibile in main().
+        Se nemmeno main() cattura l'eccezione, il runtime chiama std::terminate() interrompendo il programma.
+    - id: "ACM_Cap4_2_Overflow_Postcondition"
+      livello_comprensione: "Boundary & Contract Analysis (Dal 'Try This' del §4.7.3.3)"
+      domanda: >
+        Considera la funzione con precondizione e postcondizione:
+        int area(int length, int width) {
+            expect([&]{ return 0 < length && 0 < width; }, "bad args");
+            int a = length * width;
+            expect([&]{ return 0 < a; }, "bad result");
+            return a;
+        }
+        Trova una coppia di argomenti interi positivi (es. su int a 32 bit) per cui la precondizione
+        è soddisfatta ma la postcondizione '0 < a' può fallire, spiegando il perché.
+      risposta_attesa: >
+        Ad esempio length = 50000 e width = 50000 (su int a 32 bit con max ~2.14 * 10^9): entrambi sono > 0
+        (precondizione vera), ma 2.5 * 10^9 supera INT_MAX causando signed integer overflow (Undefined
+        Behavior che spesso produce un valore negativo, violando la postcondizione 0 < a).
+    - id: "ACM_Cap4_3_Catch_Order"
+      livello_comprensione: "Type Hierarchy & Exception Handling"
+      domanda: >
+        In un blocco try seguito da più clausole catch:
+        try { ... }
+        catch (std::exception& e) { ... }
+        catch (std::out_of_range& e) { ... }
+        Perché il secondo catch non verrà mai raggiunto e come andrebbe corretto l'ordine?
+      risposta_attesa: >
+        Poiché std::out_of_range deriva da std::exception, il primo catch intercetta già tutte le
+        eccezioni derivate da std::exception. Le clausole catch vanno ordinate dalla più specifica
+        (std::out_of_range) alla più generale (std::exception).
+    - id: "ACM_Cap4_4_Input_vs_Bug"
+      livello_comprensione: "Software Design & Error Strategy"
+      domanda: >
+        Perché un dato malformato inserito dall'utente da tastiera va gestito con controlli di
+        validazione e recupero, mentre la violazione di un invariante interno (es. indice negativo
+        passato a una funzione interna) va segnalata con expect() / eccezione?
+      risposta_attesa: >
+        L'input umano errato è un evento atteso nel normale funzionamento e richiede feedback e
+        ripetizione; la violazione di una precondizione o invariante interno indica invece un bug
+        nel codice del programmatore che deve essere fermato subito prima che corrompa lo stato.

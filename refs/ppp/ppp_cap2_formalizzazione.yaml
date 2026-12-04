@@ -1,0 +1,193 @@
+# Formalizzazione Capitolo 2 - Programming: Principles and Practice Using C++ (3a Edizione)
+capitolo:
+  numero: 2
+  titolo: "Objects, Types, and Values"
+  libro: "Programming: Principles and Practice Using C++ (3rd Edition)"
+  autore: "Bjarne Stroustrup"
+
+riassunto_concetti:
+  - tema: "Oggetti, Tipi, Valori e Variabili"
+    descrizione: >
+      Un 'type' definisce un insieme di valori possibili e le operazioni lecite su di essi.
+      Un 'object' è una regione di memoria con un tipo specifico che contiene un valore.
+      Un 'value' è un insieme di bit interpretati secondo un tipo.
+      Una 'variable' è un oggetto dotato di un nome.
+  - tema: "Input tipizzato con std::cin e >>"
+    descrizione: >
+      L'operatore di estrazione '>>' legge dati da std::cin adattando l'interpretazione dei caratteri
+      al tipo della variabile di destinazione. Per default ignora i caratteri di whitespace (spazi,
+      tabulazioni, newline) prima del dato e termina la lettura di una std::string al primo
+      whitespace successivo.
+  - tema: "Inizializzazione vs Assegnamento (lvalue e rvalue)"
+    descrizione: >
+      L'inizializzazione fornisce il primo valore a una variabile appena creata (scatola vuota);
+      l'assegnamento (=) sostituisce il valore esistente di una variabile già inizializzata.
+      In un'espressione come 'x = x + 2', 'x' a sinistra denota l'oggetto/locazione (lvalue),
+      mentre 'x' a destra denota il suo valore attuale (rvalue).
+  - tema: "Regole e convenzioni sui nomi (Identifiers)"
+    descrizione: >
+      I nomi in C++ sono case-sensitive e non possono coincidere con le keyword del linguaggio.
+      I nomi che iniziano con underscore (_foo) sono riservati all'implementazione (compilatore/OS)
+      e vanno evitati. Convenzioni PPP: snake_case per variabili/funzioni, iniziale maiuscola per
+      tipi definiti dall'utente, evitare TUTTO_MAIUSCOLO (riservato alle macro) ed evitare di
+      riutilizzare nomi della libreria standard (es. string).
+  - tema: "Type Safety, Conversioni e Narrowing"
+    descrizione: >
+      Il C++ è fortemente tipizzato. Le conversioni implicite sicure (widening, es. char -> int -> double)
+      preservano il valore. Le conversioni che possono perdere informazioni (narrowing, es. double -> int
+      che tronca la parte frazionaria, o int -> char) sono pericolose e vengono bloccate a compile-time
+      se si usa la brace initialization con graffe '{}'.
+  - tema: "Operatori e Divisione Intera"
+    descrizione: >
+      Il significato di un operatore dipende dal tipo degli operandi. L'operatore '/' tra due int
+      esegue la divisione intera troncando verso zero (es. 5 / 2 == 2); se almeno un operando è in
+      virgola mobile (double), esegue la divisione floating-point (es. 5.0 / 2 == 2.5).
+  - tema: "Type Deduction con auto"
+    descrizione: >
+      La parola chiave 'auto' permette al compilatore di dedurre il tipo di una variabile dal tipo del suo
+      inizializzatore. Va usata quando il tipo è ovvio dall'inizializzatore e non si vogliono conversioni,
+      oppure quando i nomi dei tipi sono molto lunghi/generici (es. iteratori), senza abusarne.
+
+glossario:
+  - termine: "assignment"
+    definizione: "Operazione (=) che sostituisce il valore corrente di un oggetto esistente con un nuovo valore."
+  - termine: "auto"
+    definizione: "Specifica di tipo che istruisce il compilatore a dedurre il tipo dell'oggetto dal suo inizializzatore."
+  - termine: "bool"
+    definizione: "Tipo fondamentale per valori logici di verità: true o false."
+  - termine: "char"
+    definizione: "Tipo fondamentale destinato a memorizzare singoli caratteri (tipicamente 1 byte)."
+  - termine: "cin"
+    definizione: "Oggetto della libreria standard (std::cin) che rappresenta lo standard input stream (es. tastiera)."
+  - termine: "concatenation"
+    definizione: "Operazione (+) su std::string che unisce due stringhe in una nuova stringa."
+  - termine: "conversion"
+    definizione: "Trasformazione di un valore da un tipo a un altro (implicita o esplicita)."
+  - termine: "declaration"
+    definizione: "Costrutto che introduce un nome in uno scope specificandone il tipo."
+  - termine: "decrement"
+    definizione: "Riduzione del valore di una variabile numerica di 1 unitariamente (es. --x)."
+  - termine: "definition"
+    definizione: "Dichiarazione che alloca anche la memoria per l'oggetto (o fornisce il corpo di una funzione)."
+  - termine: "double"
+    definizione: "Tipo fondamentale in virgola mobile a doppia precisione per approssimare numeri reali."
+  - termine: "increment"
+    definizione: "Aumento del valore di una variabile numerica di 1 unitariamente (es. ++x)."
+  - termine: "initialization"
+    definizione: "Operazione che assegna il valore iniziale a un oggetto al momento della sua creazione."
+  - termine: "int"
+    definizione: "Tipo fondamentale per numeri interi con segno."
+  - termine: "lvalue"
+    definizione: "Espressione che identifica un oggetto (locazione di memoria) e può comparire a sinistra di un assegnamento."
+  - termine: "name"
+    definizione: "Identificatore (sequenza di lettere, cifre e underscore che non inizia con cifra) usato per riferirsi a un'entità."
+  - termine: "narrowing"
+    definizione: "Conversione da un tipo a un altro che potrebbe non essere in grado di rappresentare tutti i valori del tipo originale."
+  - termine: "object"
+    definizione: "Regione di memoria con un tipo specifico che contiene un valore."
+  - termine: "operation"
+    definizione: "Azione eseguita da un operatore o una funzione su uno o più operandi."
+  - termine: "operator"
+    definizione: "Simbolo o parola chiave (es. +, =, <<, >>) che esegue un'operazione su operandi."
+  - termine: "rvalue"
+    definizione: "Valore temporaneo o risultato di un'espressione che non identifica un oggetto persistente assegnabile."
+  - termine: "string"
+    definizione: "Tipo della libreria standard (std::string) che rappresenta una sequenza di caratteri di lunghezza variabile."
+  - termine: "type"
+    definizione: "Specifica che definisce quali valori può assumere un oggetto e quali operazioni sono valide su di esso."
+  - termine: "type safety"
+    definizione: "Proprietà per cui gli oggetti vengono usati solo secondo le regole del proprio tipo."
+  - termine: "value"
+    definizione: "Insieme di bit in memoria interpretati secondo un determinato tipo."
+  - termine: "variable"
+    definizione: "Oggetto dotato di un nome."
+  - termine: "whitespace"
+    definizione: "Caratteri di spaziatura (spazio ' ', tabulazione '\t', ritorno a capo '\n') usati come separatori nell'input."
+
+domande_verifica_svolte:
+  fase_1_concetti:
+    - id: "Q1"
+      domanda: "Come si comporta std::cin >> first_name >> second_name con gli spazi bianchi e i ritorni a capo?"
+      concetti_chiave:
+        - "Salta tutti i whitespace iniziali (spazi, tab, newline)"
+        - "Legge caratteri fino al primo whitespace successivo, che termina la lettura della stringa"
+        - "Input sulla stessa riga o su righe diverse produce lo stesso risultato"
+    - id: "Q2"
+      domanda: "Differenza concettuale tra inizializzazione e assegnamento, e ruolo di lvalue vs rvalue in 'x = x + 2'."
+      concetti_chiave:
+        - "Inizializzazione: popola un oggetto nuovo (scatola vuota)"
+        - "Assegnamento: sovrascrive il valore di un oggetto esistente"
+        - "x a sinistra = lvalue (locazione/oggetto); x a destra = rvalue (valore letto)"
+    - id: "Q3"
+      domanda: "Perché evitare 'int string = 7;' e nomi con underscore iniziale come '_val'?"
+      concetti_chiave:
+        - "Riutilizzare nomi della stdlib causa shadowing e conflitti"
+        - "I nomi con underscore iniziale sono riservati all'implementazione (compilatore/runtime)"
+    - id: "Q4"
+      domanda: "Quando usare e quando evitare 'auto' secondo il §2.10?"
+      concetti_chiave:
+        - "Usare auto quando il tipo è ovvio dall'inizializzatore o molto verboso (iteratori, template)"
+        - "Evitare auto quando renderebbe poco chiaro il tipo a chi legge il codice"
+
+  fase_2_drill:
+    - id: "Drill_Cap2"
+      codice: "if (friend_sex = 'm') ... if (friend_sex == 'f') ..."
+      problemi_rilevati:
+        - "Bug logico: '=' invece di '==' assegna 'm' a friend_sex ed è sempre valutato come true ('m' != 0)"
+        - "Struttura di controllo: due if separati invece di if / else if, senza gestione di input non validi"
+      nota_tecnica: "char friend_sex {0}; è valido e non costituisce narrowing."
+
+  fase_3_esercizio:
+    - id: "Ex_Divisione"
+      codice: "double d1 = 5 / 2; double d2 = 5.0 / 2;"
+      risultato: "d1 == 2.0 (divisione intera troncata prima della conversione a double); d2 == 2.5 (divisione floating-point)."
+
+domande_comprensione_avanzata:
+  riferimento_bibliografico: "https://dl.acm.org/doi/10.1145/3649812"
+  note_metodologiche: >
+    Domande strutturate sui livelli di comprensione del programma (semantica dei tipi, flusso di dati,
+    stato della memoria e prevenzione delle misconcezioni).
+  domande:
+    - id: "ACM_Cap2_1_Stato_Memoria"
+      livello_comprensione: "Execution & State Tracing (Tracciamento dello stato)"
+      domanda: >
+        Considera:
+        int a = 3;
+        int b = a;
+        a = 10;
+        Qual è il valore finale di 'b' e perché? Quale misconcezione comune su '=' porta alcuni
+        principianti a pensare che 'b' valga 10?
+      risposta_attesa: >
+        'b' vale 3. In C++ 'int b = a;' copia il valore attuale di 'a' (3) dentro 'b', non crea
+        un legame matematico permanente (come in un foglio di calcolo) tra le due variabili.
+    - id: "ACM_Cap2_2_Narrowing_Runtime_vs_CompileTime"
+      livello_comprensione: "Type System & Safety (Prevenzione errori)"
+      domanda: >
+        Perché 'int x {2.7};' genera un errore a compile-time mentre 'double d = 2.7; int x {d};'
+        genera anch'esso un errore a compile-time, laddove 'int x = d;' compila silenziosamente?
+      risposta_attesa: >
+        La brace initialization '{}' vieta qualunque conversione narrowing sia da letterali sia
+        da variabili di tipo più ampio (double -> int), indipendentemente dal valore contenuto
+        a run-time. L'inizializzazione con '=' permette invece la conversione implicita con troncamento.
+    - id: "ACM_Cap2_3_Input_Fallito"
+      livello_comprensione: "Input/Output & Edge Cases (Robustezza)"
+      domanda: >
+        Supponi di eseguire:
+        int age = -1;
+        std::cin >> age;
+        Se l'utente digita "ventidue" invece di "22", cosa accade alla variabile 'age' e allo stato
+        dello stream std::cin?
+      risposta_attesa: >
+        La lettura fallisce perché 'v' non è una cifra valida per un int: std::cin entra in stato
+        di errore (failbit), non estrae i caratteri dal buffer e lascia 'age' al suo valore (in C++11+
+        viene azzerata a 0 su fallimento di estrazione numerica).
+    - id: "ACM_Cap2_4_Overloading_Operatori"
+      livello_comprensione: "Relational / Type Semantics"
+      domanda: >
+        Confronta '2 + 3' con 'std::string{"2"} + std::string{"3"}'. Lo stesso simbolo '+' produce
+        due risultati diversi (5 vs "23"). Che cosa dimostra questo esempio riguardo alla relazione
+        tra valori e tipi in C++?
+      risposta_attesa: >
+        Dimostra che i bit in memoria non hanno significato da soli: è il tipo degli operandi a
+        determinare quale operazione viene selezionata dal compilatore (somma aritmetica vs
+        concatenazione di stringhe).

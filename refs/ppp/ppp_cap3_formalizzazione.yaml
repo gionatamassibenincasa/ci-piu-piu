@@ -1,0 +1,202 @@
+# Formalizzazione Capitolo 3 - Programming: Principles and Practice Using C++ (3a Edizione)
+capitolo:
+  numero: 3
+  titolo: "Computation"
+  libro: "Programming: Principles and Practice Using C++ (3rd Edition)"
+  autore: "Bjarne Stroustrup"
+
+riassunto_concetti:
+  - tema: "Obiettivo della computazione e organizzazione del codice"
+    descrizione: >
+      La computazione consiste nel trasformare input in output in modo corretto, semplice ed
+      efficiente. Per gestire la complessità si usa il principio 'divide and conquer' (scomporre un
+      problema in sottoproblemi più piccoli) e l'astrazione (nascondere i dettagli implementativi
+      dietro un'interfaccia chiara come una funzione o un contenitore).
+  - tema: "Espressioni, Operatori e Conversioni"
+    descrizione: >
+      Un'espressione calcola un valore a partire da operandi e operatori secondo regole di
+      precedenza e associatività (le parentesi servono a rendere esplicito l'ordine).
+      Nelle operazioni miste (es. int e double), l'operando più stretto viene promosso al tipo
+      più ampio per evitare perdita di informazione.
+  - tema: "Espressioni costanti: constexpr vs const"
+    descrizione: >
+      Una costante simbolica 'constexpr' deve essere inizializzata con un valore noto a
+      compile-time (constant expression), consentendo ottimizzazioni e controlli statici (es.
+      nelle etichette case). Una variabile 'const' garantisce che il valore non cambi dopo
+      l'inizializzazione, anche se tale valore è calcolato solo a run-time.
+  - tema: "Istruzioni di selezione: if e switch"
+    descrizione: >
+      'if ... else' permette selezioni basate su condizioni booleane arbitrarie.
+      Lo 'switch' seleziona tra più alternative confrontando un valore intero, char o enum
+      contro etichette 'case' costanti e distinte; questo consente al compilatore di generare
+      tabelle di salto ottimizzate. Ogni ramo non vuoto deve terminare con 'break' per
+      evitare il fallthrough involontario.
+  - tema: "Iterazione: while, for e range-for"
+    descrizione: >
+      Il ciclo 'while' ripete un blocco finché una condizione è vera; il ciclo 'for' raggruppa
+      inizializzazione, condizione e incremento in un'unica intestazione. Il 'range-for'
+      (for (auto x : v)) itera automaticamente su tutti gli elementi di una sequenza semi-aperta
+      [0 : v.size()), eliminando gli errori off-by-one quando non serve l'indice.
+  - tema: "Funzioni e separazione dichiarazione/definizione"
+    descrizione: >
+      Le funzioni incapsulano una singola computazione logica sotto un nome significativo,
+      migliorando leggibilità, riuso e testabilità. Separare la dichiarazione (firma) dalla
+      definizione (corpo) consente a parti diverse del programma (e a funzioni mutuamente
+      ricorsive) di chiamarsi conoscendo solo l'interfaccia.
+  - tema: "Sequenze di dati con std::vector"
+    descrizione: >
+      std::vector<T> è il contenitore predefinito per memorizzare sequenze di elementi contigui
+      dello stesso tipo T, espandibile dinamicamente tramite push_back(). Gli elementi sono
+      indicizzati da 0 a size()-1. Occorre sempre verificare il caso di vettore vuoto prima di
+      accedere agli elementi o dividere per size().
+
+glossario:
+  - termine: "abstraction"
+    definizione: "Nascondere i dettagli implementativi di una computazione o struttura dati dietro un'interfaccia semplice e ben definita."
+  - termine: "algorithm"
+    definizione: "Procedura finita, non ambigua ed eseguibile per risolvere un problema computazionale."
+  - termine: "argument"
+    definizione: "Valore passato a una funzione al momento della chiamata per inizializzare il corrispondente parametro."
+  - termine: "break"
+    definizione: "Istruzione che termina immediatamente l'esecuzione del ciclo o dello switch più interno."
+  - termine: "case"
+    definizione: "Etichetta all'interno di uno switch associata a un'espressione costante distinta."
+  - termine: "computation"
+    definizione: "Esecuzione di una sequenza di operazioni che produce output a partire da input e stato."
+  - termine: "conditional statement"
+    definizione: "Istruzione (if o switch) che sceglie quali istruzioni eseguire in base al valore di un'espressione."
+  - termine: "const"
+    definizione: "Qualificatore che impedisce la modifica di un oggetto dopo la sua inizializzazione."
+  - termine: "constexpr"
+    definizione: "Specificatore che richiede che il valore di un oggetto o il risultato di una funzione sia valutabile a compile-time."
+  - termine: "divide and conquer"
+    definizione: "Strategia progettuale che consiste nel scomporre un problema complesso in sottoproblemi più piccoli e gestibili."
+  - termine: "else"
+    definizione: "Ramo alternativo di un'istruzione if eseguito quando la condizione risulta falsa."
+  - termine: "expression"
+    definizione: "Combinazione di operandi e operatori che viene valutata per produrre un valore (e eventuali effetti collaterali)."
+  - termine: "for-statement"
+    definizione: "Costrutto iterativo che specifica inizializzazione, condizione di permanenza e passo di aggiornamento."
+  - termine: "function"
+    definizione: "Unità di codice dotata di nome, tipo di ritorno, lista di parametri e corpo che esegue un compito logico."
+  - termine: "half-open sequence"
+    definizione: "Intervallo [a : b) che include il primo estremo 'a' ed esclude l'ultimo 'b' (es. [0 : v.size()))."
+  - termine: "if-statement"
+    definizione: "Istruzione di selezione che esegue un ramo se una condizione è true e un eventuale ramo else se è false."
+  - termine: "iteration"
+    definizione: "Ripetizione controllata di un blocco di istruzioni tramite un ciclo (while, for, range-for)."
+  - termine: "loop"
+    definizione: "Costrutto che esegue ripetutamente un corpo di istruzioni finché permane una condizione."
+  - termine: "parameter"
+    definizione: "Variabile locale dichiarata nell'intestazione di una funzione che riceve il valore dell'argomento passato dal chiamante."
+  - termine: "push_back()"
+    definizione: "Funzione membro di std::vector che aggiunge un nuovo elemento in coda aumentando size() di 1."
+  - termine: "range-for-statement"
+    definizione: "Ciclo for semplificato (for (T x : v)) che attraversa tutti gli elementi di una sequenza dall'inizio alla fine."
+  - termine: "return"
+    definizione: "Istruzione che termina l'esecuzione di una funzione restituendo un valore (se il tipo di ritorno non è void)."
+  - termine: "size()"
+    definizione: "Funzione membro di un contenitore (es. std::vector) che restituisce il numero di elementi attualmente memorizzati."
+  - termine: "sort()"
+    definizione: "Algoritmo della libreria standard (std::ranges::sort / std::sort) che ordina gli elementi di una sequenza."
+  - termine: "switch-statement"
+    definizione: "Istruzione di selezione multipla basata sul confronto tra un'espressione intera/char/enum e etichette case costanti."
+  - termine: "vector"
+    definizione: "Contenitore sequenziale della libreria standard (std::vector<T>) con dimensione dinamica e accesso tramite indice."
+  - termine: "while-statement"
+    definizione: "Ciclo che valuta una condizione prima di ogni iterazione ed esegue il corpo finché essa resta vera."
+
+domande_verifica_svolte:
+  fase_1_concetti:
+    - id: "Q1"
+      domanda: "Perché la convenzione semi-aperta [0 : v.size()) è vantaggiosa e quali sono i limiti del range-for?"
+      concetti_chiave:
+        - "Indicizzazione da 0 allinea indice e offset di memoria; il numero di elementi in [0:N) è N-0 = N"
+        - "Gestisce senza casi speciali il vettore vuoto (0 < 0 è subito false)"
+        - "Il range-for itera su tutti gli elementi ma non fornisce l'indice né permette passi personalizzati o scansioni parallele"
+    - id: "Q2"
+      domanda: "Quali vincoli impone lo switch su espressione e case, e perché esistono rispetto a if-else?"
+      concetti_chiave:
+        - "Espressione di tipo intero, char o enum; etichette case costanti (constexpr/letterali) e distinte"
+        - "Permette al compilatore di generare jump table ottimizzate invece di test sequenziali"
+        - "Richiede 'break' esplicito per evitare il fallthrough tra rami"
+    - id: "Q3"
+      domanda: "Differenza tra constexpr e const e perché servono valori noti a compile-time."
+      concetti_chiave:
+        - "constexpr: valore noto a compile-time; const: immutabile dopo inizializzazione (anche run-time)"
+        - "I valori a compile-time consentono controlli statici (case distinti, zero narrowing) e zero costo a run-time"
+    - id: "Q4"
+      domanda: "Quali sono i vantaggi delle funzioni (§3.5.1) e perché separare dichiarazione e definizione?"
+      concetti_chiave:
+        - "Separazione logica e chiarezza del testo tramite nomi espressivi"
+        - "Riuso del codice senza duplicazione e facilità di testing"
+        - "Astrazione black-box: la sola dichiarazione basta al chiamante e permette dipendenze cicliche"
+
+  fase_2_drill:
+    - id: "Drill_Cap3"
+      codice: "for (double temp; std::cin >> temp; ) temps.push_back(temp); ... sum / temps.size()"
+      analisi:
+        - "Terminazione: il ciclo si arresta su EOF (Ctrl+D / Ctrl+Z) o su input non numerico (stream in fail state)"
+        - "Caso limite: se temps è vuoto (size() == 0), sum / temps.size() esegue 0.0 / 0 producendo NaN"
+
+  fase_3_esercizio:
+    - id: "Ex5_RicercaBinaria"
+      domanda: "Perché si può indovinare qualsiasi numero tra 1 e 100 in al massimo 7 domande?"
+      risposta: "Ricerca binaria: ad ogni domanda si dimezza l'intervallo di ricerca; poiché 2^6 = 64 < 100 <= 128 = 2^7, bastano al massimo ceil(log2(100)) = 7 passi."
+
+domande_comprensione_avanzata:
+  riferimento_bibliografico: "https://dl.acm.org/doi/10.1145/3649812"
+  note_metodologiche: >
+    Domande mirate a verificare il tracciamento delle strutture di controllo, la semantica dei
+    contenitori (value semantics vs reference), i bug di fallthrough e i confini di indice.
+  domande:
+    - id: "ACM_Cap3_1_Fallthrough_Switch"
+      livello_comprensione: "Control Flow Tracing (Esecuzione passo-passo)"
+      domanda: >
+        Considera questo switch:
+        int x = 1;
+        int res = 0;
+        switch (x) {
+            case 1: res += 10;
+            case 2: res += 20; break;
+            default: res += 100;
+        }
+        Qual è il valore finale di 'res' e perché? In quale caso invece il fallthrough intenzionale
+        tra più etichette 'case' è considerato buona pratica in PPP?
+      risposta_attesa: >
+        'res' vale 30 (10 + 20): mancando il 'break' alla fine di 'case 1:', l'esecuzione cade
+        (fallthrough) nel blocco 'case 2:' e si ferma solo al 'break' successivo. Il fallthrough è
+        buona pratica solo quando più etichette condividono lo stesso identico corpo (es. case 'y': case 'Y':).
+    - id: "ACM_Cap3_2_Value_Semantics_Vector"
+      livello_comprensione: "Memory & Data Model (Semantica dei contenitori)"
+      domanda: >
+        Eseguiamo:
+        std::vector<int> v1 = {1, 2, 3};
+        std::vector<int> v2 = v1;
+        v2[0] = 99;
+        Quanto vale v1[0] alla fine? Perché questo comportamento differisce da linguaggi come Python
+        o Java e quale vantaggio offre in termini di ragionamento locale sul codice?
+      risposta_attesa: >
+        v1[0] vale ancora 1. In C++ std::vector ha 'value semantics': la copia crea un nuovo vettore
+        indipendente con una propria copia degli elementi. Ciò garantisce che modificare v2 non
+        provochi effetti collaterali inattesi su v1.
+    - id: "ACM_Cap3_3_RangeFor_Copia_vs_Riferimento"
+      livello_comprensione: "Data Flow & Mutability"
+      domanda: >
+        Supponi di voler raddoppiare ogni elemento di 'std::vector<int> v = {1, 2, 3};' usando:
+        for (int x : v) { x *= 2; }
+        Al termine del ciclo, qual è il contenuto di 'v' e perché? Come andrebbe riscritta
+        l'intestazione del ciclo per modificare davvero gli elementi di 'v'?
+      risposta_attesa: >
+        'v' resta {1, 2, 3} perché 'int x' riceve una copia di ciascun elemento. Per modificare gli
+        elementi originali occorre usare un riferimento: 'for (int& x : v) { x *= 2; }'.
+    - id: "ACM_Cap3_4_OffByOne_Boundary"
+      livello_comprensione: "Boundary Analysis (Invarianti di ciclo)"
+      domanda: >
+        Un programmatore scrive:
+        for (int i = 0; i <= v.size(); ++i) std::cout << v[i] << '\n';
+        Quale errore concettuale commette rispetto alla definizione di sequenza semi-aperta [0 : v.size())
+        e che cosa accade a run-time usando un std::vector con range-checking (come quello di PPP)?
+      risposta_attesa: >
+        Usa '<=' invece di '<', tentando di accedere all'elemento fantasma v[v.size()] (errore
+        off-by-one). Con il range-checking attivo viene lanciata un'eccezione 'out_of_range' a run-time.
